@@ -1,0 +1,3 @@
+---
+# vars file for nodeexport
+node_exporter_version: "1.9.1"

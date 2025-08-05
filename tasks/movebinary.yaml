@@ -1,0 +1,23 @@
+- name: Move binary to /usr/local/bin
+  command: mv /opt/node_exporter/node_exporter-{{ node_exporter_version }}.linux-{{ arch_map}}/node_exporter /usr/local/bin/
+  args:
+   creates: /usr/local/bin/node_exporter
+- name: Make node_exporter executable
+  file:
+   path: /usr/local/bin/node_exporter
+   mode: '0755'
+   state: file
+  register: exporter
+- name: Display installed 
+  debug:
+   msg: installed!!
+- name: Verify node_exporter installation
+  command: /usr/local/bin/node_exporter --version
+  register: version_check
+  changed_when: false
+  failed_when: version_check.rc != 0
+- name: Display node_exporter version
+  debug:
+    msg: "Node Exporter installed successfully: {{ version_check.stdout }}"
+
+

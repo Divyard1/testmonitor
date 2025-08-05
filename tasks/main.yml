@@ -1,0 +1,5 @@
+---
+- name: node exporter URL
+  include_tasks: nodeexport.yaml
+- name: move binary 
+  include_tasks: movebinary.yaml
